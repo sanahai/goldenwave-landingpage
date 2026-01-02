@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프리미엄 랜딩페이지 솔루션</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.8;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(165deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: white;
+            padding: 112px 40px 128px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: 2px 2px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .hero-subtitle {
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #a8a8a8;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            color: #c5c5c5;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        
+        .hero .price-tag {
+            display: inline-block;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .price-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 10px;
+        }
+        
+        /* Problem Section */
+        .problem {
+            padding: 96px 40px;
+            background: #f8f9fa;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        
+        .section-label {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        
+        .section-description {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 40px 32px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f0f0f0;
+            text-align: center;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .problem-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .problem-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        
+        .problem-card p {
+            color: #666;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+        
+        /* Solution Section */
+        .solution {
+            padding: 96px 40px 67px;
+            background: white;
+        }
+        
+        .solution-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .solution-highlight {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 32px 0;
+            line-height: 1.5;
+            letter-spacing: -0.5px;
+        }
+        
+        .solution-highlight span {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Landing Page Info Section */
+        .landing-info {
+            padding: 67px 40px 96px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .info-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .info-box {
+            background: white;
+            padding: 48px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #667eea;
+        }
+        
+        .info-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .info-icon {
+            font-size: 2rem;
+        }
+        
+        .info-description {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+        
+        .info-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+        
+        .info-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .info-point-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+        
+        .info-point-text {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 96px 40px;
+            background: #1a1a1a;
+            color: white;
+        }
+        
+        .features .section-label {
+            color: #888;
+        }
+        
+        .features .section-title {
+            color: white;
+        }
+        
+        .features .section-description {
+            color: #a8a8a8;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            margin-top: 64px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 24px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+        }
+        
+        .feature-card p {
+            color: #a8a8a8;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 96px 40px;
+            background: white;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 64px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #f8f9fa;
+            aspect-ratio: 16 / 10;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .portfolio-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 32px;
+            color: white;
+        }
+        
+        .portfolio-category {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #a8a8a8;
+            margin-bottom: 8px;
+        }
+        
+        .portfolio-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        .portfolio-description {
+            font-size: 0.95rem;
+            color: #c5c5c5;
+            font-weight: 300;
+        }
+        
+        .process-timeline {
+            max-width: 1000px;
+            margin: 51px auto 0;
+            position: relative;
+        }
+        
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            transform: translateX(-50%);
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 51px;
+            position: relative;
+        }
+        
+        .process-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .process-step-content {
+            width: 45%;
+            background: white;
+            padding: 26px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .process-step-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .process-step h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+        
+        .process-step p {
+            color: #666;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 112px 40px;
+            background: linear-gradient(165deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: 2px 2px;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        
+        .cta-description {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 22px 60px;
+            background: white;
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-note {
+            margin-top: 28px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 35px 40px;
+            background: #0a0a0a;
+            color: #666;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-info-item {
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+        
+        .footer-info-item strong {
+            color: #999;
+            font-weight: 500;
+        }
+        
+        .footer-divider {
+            width: 1px;
+            height: 12px;
+            background: #333;
+            display: inline-block;
+        }
+        
+        .footer-copyright {
+            font-size: 0.8rem;
+            color: #555;
+            font-weight: 300;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .solution-highlight {
+                font-size: 1.8rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-timeline::before {
+                display: none;
+            }
+            
+            .process-step {
+                flex-direction: column !important;
+            }
+            
+            .process-step-content {
+                width: 100%;
+            }
+            
+            .process-step-number {
+                position: static;
+                transform: none;
+                margin-bottom: 16px;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero {
+                padding: 80px 20px 96px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .problem, .solution, .features, .process, .cta {
+                padding: 64px 20px;
+            }
+            
+            .portfolio {
+                padding: 64px 20px;
+            }
+            
+            .landing-info {
+                padding: 45px 20px 64px;
+            }
+            
+            .info-box {
+                padding: 32px 24px;
+            }
+            
+            .info-title {
+                font-size: 1.4rem;
+            }
+            
+            .info-description {
+                font-size: 1rem;
+            }
+            
+            .info-points {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .problem-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .problem-card {
+                padding: 32px 24px;
+            }
+            
+            .feature-card {
+                padding: 32px 24px;
+            }
+            
+            .features-grid {
+                gap: 24px;
+            }
+            
+            .portfolio-grid {
+                gap: 24px;
+            }
+            
+            .portfolio-overlay {
+                padding: 24px;
+            }
+            
+            .portfolio-title {
+                font-size: 1.2rem;
+            }
+            
+            .process-step-content {
+                padding: 19px;
+            }
+            
+            .process-step {
+                margin-bottom: 26px;
+            }
+            
+            .cta {
+                padding: 80px 20px;
+            }
+            
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-description {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 18px 40px;
+                font-size: 1rem;
+            }
+            
+            .footer-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .footer-divider {
+                display: none;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <div class="hero-subtitle">Premium Landing Page Solution</div>
+            <h1>5만원으로 동네 손님을<br>모으는 마법</h1>
+            <p class="hero-description">
+                단 한 번의 투자로 평생 고객을 끌어모으는<br>
+                프리미엄 랜딩페이지 솔루션
+            </p>
+            <div class="price-tag">
+                <span class="price-amount">₩50,000</span>
+                <div style="font-size: 0.85rem; margin-top: 5px; color: rgba(255, 255, 255, 0.7);">(VAT 별도)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">The Challenge</div>
+                <h2 class="section-title">왜 내 광고는 클릭만 있고<br>문의가 없을까?</h2>
+                <p class="section-description">
+                    매달 광고비만 수십만원 지출하면서도 정작 전화는 울리지 않는<br>
+                    당신의 고민을 정확히 이해합니다
+                </p>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="icon">💸</div>
+                    <h3>지속적인 광고비 부담</h3>
+                    <p>매달 누적되는 광고비용, 투자 대비 효과에 대한 의문이 끊이지 않으신가요?</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">📉</div>
+                    <h3>낮은 고객 전환율</h3>
+                    <p>클릭은 높지만 실제 문의나 구매로 이어지지 않는 현실에 답답함을 느끼시나요?</p>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">⏰</div>
+                    <h3>복잡한 제작 프로세스</h3>
+                    <p>전문가가 아니면 이해하기 어려운 웹사이트 제작 과정에 지치셨나요?</p>
+                </div>
+            </div>
+        </div>
+    <!-- Solution Section -->
+    <section class="solution">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">The Solution</div>
+                <h2 class="section-title">해답은 의외로 간단합니다</h2>
+            </div>
+            <div class="solution-content">
+                <div class="solution-highlight">
+                    <span>3일 완성, 유지비 0원</span><br>
+                    프리미엄 랜딩페이지 솔루션
+                </div>
+                <p class="section-description">
+                    복잡한 웹사이트는 이제 그만. 고객이 원하는 핵심 정보만 담은<br>
+                    심플하면서도 강력한 랜딩페이지로 전환율을 극대화하세요
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Landing Page Info Section -->
+    <section class="landing-info">
+        <div class="container">
+            <div class="info-content">
+                <div class="info-box">
+                    <h3 class="info-title">
+                        <span class="info-icon">💡</span>
+                        랜딩페이지란?
+                    </h3>
+                    <p class="info-description">
+                        랜딩페이지는 고객이 광고나 검색을 통해 '착륙(Landing)'하는 첫 페이지입니다. 
+                        복잡한 웹사이트와 달리, 하나의 목표(문의, 예약, 구매)에 집중하여 방문자를 고객으로 전환하는 
+                        특별한 페이지입니다.
+                    </p>
+                    
+                    <div class="info-points">
+                        <div class="info-point">
+                            <div class="info-point-icon">✓</div>
+                            <div class="info-point-text">
+                                <strong>단순하고 명확한 메시지</strong>로 고객의 주목을 즉시 확보합니다
+                            </div>
+                        </div>
+                        <div class="info-point">
+                            <div class="info-point-icon">✓</div>
+                            <div class="info-point-text">
+                                <strong>하나의 행동 유도</strong>로 전환율을 극대화합니다
+                            </div>
+                        </div>
+                        <div class="info-point">
+                            <div class="info-point-icon">✓</div>
+                            <div class="info-point-text">
+                                <strong>빠른 로딩과 모바일 최적화</strong>로 이탈을 방지합니다
+                            </div>
+                        </div>
+                        <div class="info-point">
+                            <div class="info-point-icon">✓</div>
+                            <div class="info-point-text">
+                                <strong>광고 캠페인 효과 측정</strong>이 정확하고 쉽습니다
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Why Choose Us</div>
+                <h2 class="section-title">왜 우리 서비스인가?</h2>
+                <p class="section-description">
+                    검증된 노하우와 프리미엄 퀄리티로<br>
+                    당신의 비즈니스 성장을 보장합니다
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>압도적 가성비</h3>
+                    <p>단 5만원으로 전문가급 랜딩페이지를 평생 무료로 사용하세요.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>초스피드 제작</h3>
+                    <p>3일 이내 완성 보장으로 빠른 시장 진입이 가능합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">∞</div>
+                    <h3>1년 무료 호스팅</h3>
+                    <p>한 번 만들면 1년간 유지비 무료로 지속 가능한 비즈니스를 운영하세요.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Portfolio</div>
+                <h2 class="section-title">성공적인 프로젝트들</h2>
+                <p class="section-description">
+                    실제 고객들의 비즈니스를 성장시킨<br>
+                    프리미엄 랜딩페이지를 확인하세요
+                </p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="data:image/svg+xml,%3Csvg width='800' height='500' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='800' height='500' fill='%23667eea'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='32' fill='white'%3E로컬 카페 프로젝트%3C/text%3E%3C/svg%3E" alt="Portfolio 1" class="portfolio-image">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-category">F&B / Cafe</div>
+                        <h3 class="portfolio-title">로컬 카페 브랜딩</h3>
+                        <p class="portfolio-description">월 방문자 300% 증가, 예약 문의 5배 상승</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="data:image/svg+xml,%3Csvg width='800' height='500' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='800' height='500' fill='%23764ba2'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='32' fill='white'%3E뷰티 살롱 프로젝트%3C/text%3E%3C/svg%3E" alt="Portfolio 2" class="portfolio-image">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-category">Beauty / Salon</div>
+                        <h3 class="portfolio-title">프리미엄 뷰티 살롱</h3>
+                        <p class="portfolio-description">신규 고객 유입 250% 증가, 예약률 400% 향상</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="data:image/svg+xml,%3Csvg width='800' height='500' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='800' height='500' fill='%23302b63'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='32' fill='white'%3E피트니스 센터%3C/text%3E%3C/svg%3E" alt="Portfolio 3" class="portfolio-image">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-category">Health / Fitness</div>
+                        <h3 class="portfolio-title">피트니스 센터 리뉴얼</h3>
+                        <p class="portfolio-description">회원 등록 전환율 180% 증가, ROI 320% 달성</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="data:image/svg+xml,%3Csvg width='800' height='500' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='800' height='500' fill='%230f0c29'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='32' fill='white'%3E법률 사무소%3C/text%3E%3C/svg%3E" alt="Portfolio 4" class="portfolio-image">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-category">Legal / Office</div>
+                        <h3 class="portfolio-title">법률 사무소 브랜딩</h3>
+                        <p class="portfolio-description">상담 문의 450% 증가, 프리미엄 고객층 확보</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">How It Works</div>
+                <h2 class="section-title">간단한 4단계 프로세스</h2>
+                <p class="section-description">
+                    복잡하지 않습니다. 체계적인 프로세스로<br>
+                    빠르고 정확하게 완성합니다
+                </p>
+            </div>
+            
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h3>무료 컨설팅</h3>
+                        <p>비즈니스 목표, 타겟 고객층, 브랜드 정체성을 심층 분석하여 최적의 전략을 수립합니다.</p>
+                    </div>
+                    <div class="process-step-number">1</div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h3>자료 전달</h3>
+                        <p>로고, 이미지, 텍스트 등 필요한 자료를 편리하게 전달해주시면 됩니다. 가이드를 제공해드립니다.</p>
+                    </div>
+                    <div class="process-step-number">2</div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h3>프리미엄 제작</h3>
+                        <p>전문 디자이너와 개발자가 3일 내로 완성도 높은 랜딩페이지를 제작합니다.</p>
+                    </div>
+                    <div class="process-step-number">3</div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h3>즉시 런칭</h3>
+                        <p>최종 검수 후 바로 오픈하여 고객 유입을 시작합니다. 지속적인 기술 지원을 제공합니다.</p>
+                    </div>
+                    <div class="process-step-number">4</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>지금 바로 시작하세요</h2>
+            <p class="cta-description">
+                선착순 10명 한정 특별 프로모션 진행 중<br>
+                오늘 신청하시면 프리미엄 서비스를 추가로 제공해드립니다
+            </p>
+            <a href="https://forms.gle/hCVNWvLCfFKtNE5k8" target="_blank" class="cta-button">무료 상담 신청하기</a>
+            <p class="cta-note">
+                상담 신청 후 24시간 이내 연락드립니다
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-info-item"><strong>회사명</strong> 골든웨이브</div>
+                <div class="footer-divider"></div>
+                <div class="footer-info-item"><strong>대표자</strong> 이동길</div>
+                <div class="footer-divider"></div>
+                <div class="footer-info-item"><strong>사업자번호</strong> 326-58-00636</div>
+                <div class="footer-divider"></div>
+                <div class="footer-info-item"><strong>주소</strong> 인천광역시 미추홀구 석정로 140번길 29</div>
+                <div class="footer-divider"></div>
+                <div class="footer-info-item"><strong>이메일</strong> golden2378@naver.com</div>
+            </div>
+            <p class="footer-copyright">© 2026 골든웨이브. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const fadeInObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animations to elements
+        document.querySelectorAll('.problem-card, .feature-card, .process-step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            fadeInObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
